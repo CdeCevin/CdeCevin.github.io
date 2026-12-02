@@ -8,260 +8,358 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261202v">
 </head>
 <body>
 
-<header class="nav">
-  <a class="brand" href="#top">Kevin Olivares</a>
-  <nav>
-    <a href="#produccion">En producción</a>
-    <a href="#destacados">Destacados</a>
-    <a href="#proyectos">Otros</a>
-    <a href="#perfil">Perfil</a>
-    <a href="#contacto">Contacto</a>
-    <button id="theme" class="theme" aria-label="Cambiar tema">◐</button>
-  </nav>
+<header class="nav-band">
+  <div class="container nav">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Kevin Olivares</span>
+    </a>
+    <nav aria-label="Navegación principal">
+      <a href="#produccion">En producción</a>
+      <a href="#destacados">Destacados</a>
+      <a href="#proyectos">Otros</a>
+      <a href="#contacto">Contacto</a>
+      <a class="nav-icon" href="https://www.linkedin.com/in/kevinolivaresfuentes/" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.84-2.05 3.78-2.05 4.05 0 4.8 2.6 4.8 6V21h-4v-5c0-1.2 0-2.75-1.7-2.75s-1.95 1.3-1.95 2.66V21h-4z"/></svg>
+      </a>
+      <a class="nav-icon" href="https://github.com/CdeCevin" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+      </a>
+      <button id="theme" class="theme" type="button" aria-label="Cambiar tema">◐</button>
+    </nav>
+  </div>
 </header>
 
 <main id="top">
-  <section class="hero">
-    <p class="eyebrow">Kevin Olivares Fuentes · Ingeniero Civil Informático · Full-Stack & AI Product Builder</p>
-    <h1>Ingeniería de software pragmática: de la idea a producción, en cualquier plataforma.</h1>
-    <p class="lead">Desarrollo software desde el backend hasta la interfaz, con foco en sistemas confiables e IA bien integrada. Me gusta entender cada problema, aprender lo que haga falta y construir soluciones que hablen por sí solas.</p>
-    <div class="cta">
-      <a class="btn primary" href="#produccion">Ver proyectos</a>
-      <a class="btn" href="https://www.linkedin.com/in/kevinolivaresfuentes/" target="_blank" rel="noopener">LinkedIn →</a>
-      <a class="btn" href="https://github.com/CdeCevin" target="_blank" rel="noopener">GitHub →</a>
+  <section class="hero-band">
+    <div class="container hero-stage">
+      <!-- Isometric 3D Device Cluster Left -->
+      <svg class="iso-cluster iso-left" viewBox="0 0 220 260" fill="none" aria-hidden="true">
+        <!-- Isometric Block Base -->
+        <polygon points="110,145 190,100 190,145 110,190" fill="#151515" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="30,100 110,145 110,190 30,145" fill="#59b5f8" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="110,55 190,100 110,145 30,100" fill="#c3eefe" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+        <!-- Floating Isometric Device Card -->
+        <polygon points="105,36 168,72 168,128 105,92" fill="#8e44ec" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="95,42 158,78 158,134 95,98" fill="#ffffff" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+        <line x1="108" y1="68" x2="142" y2="87" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+        <line x1="108" y1="81" x2="134" y2="96" stroke="#8e44ec" stroke-width="2" stroke-linecap="round"/>
+        <!-- Isometric Green Cube -->
+        <polygon points="62,155 96,174 96,212 62,193" fill="#3bbb96" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="96,174 130,155 130,193 96,212" fill="#151515" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="96,136 130,155 96,174 62,155" fill="#d4f2e9" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+
+      <div class="hero">
+        <h1>Kevin Olivares Fuentes</h1>
+        <p class="hero-role">Ingeniero Civil Informático · Full-Stack &amp; AI Product Builder</p>
+        <p class="lead">Construyo plataformas web, apps y automatizaciones que hoy están en producción.</p>
+      </div>
+
+      <!-- Isometric 3D UI Cluster Right -->
+      <svg class="iso-cluster iso-right" viewBox="0 0 220 260" fill="none" aria-hidden="true">
+        <!-- Isometric Palette Tile -->
+        <polygon points="110,48 186,92 110,136 34,92" fill="#f5e6ff" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="34,92 110,136 110,158 34,114" fill="#8e44ec" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="110,136 186,92 186,114 110,158" fill="#151515" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+        <!-- Isometric Slider Bars -->
+        <polygon points="88,78 134,104 120,112 74,86" fill="#3bbb96" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="118,62 152,81 138,89 104,70" fill="#59b5f8" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+        <!-- Floating Phone / Card -->
+        <polygon points="72,148 144,189 144,238 72,197" fill="#ffffff" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="144,189 178,169 178,218 144,238" fill="#151515" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="106,128 178,169 144,189 72,148" fill="#59b5f8" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+        <line x1="86" y1="173" x2="128" y2="197" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+
+      <div class="profile-panel" id="perfil">
+        <article class="profile-cell">
+          <p class="profile-label">Formación</p>
+          <h3>Ingeniero Civil Informático</h3>
+          <p class="profile-sub">Universidad Católica del Maule · 2021–2026</p>
+          <span class="honor">Distinción Máxima</span>
+        </article>
+        <article class="profile-cell">
+          <p class="profile-label">Áreas de experiencia</p>
+          <p>Arquitectura de sistemas resilientes, integración de inteligencia artificial, testing automatizado (E2E y carga) y metodologías ágiles.</p>
+        </article>
+        <article class="profile-cell">
+          <p class="profile-label">Desarrollo full-stack</p>
+          <ul class="chip-list"><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>Node.js</li><li>Express</li><li>React</li><li>React Native</li><li>Electron</li><li>Tailwind CSS</li><li>Flask</li><li>C</li><li>C++</li><li>Java</li></ul>
+        </article>
+        <article class="profile-cell">
+          <p class="profile-label">Bases de datos y entornos</p>
+          <ul class="chip-list"><li>SQL Server</li><li>MySQL</li><li>SQLite</li><li>MongoDB</li><li>Neo4j</li><li>SurrealDB</li><li>Git</li><li>GitHub</li><li>Railway</li><li>Vercel</li><li>Supabase</li><li>Cloudflare</li><li>Google Cloud</li></ul>
+        </article>
+      </div>
     </div>
-    <ul class="stack" aria-label="Tecnologías">
-      <li>Python</li><li>JavaScript</li><li>TypeScript</li><li>HTML / CSS</li><li>C / C++</li><li>Java</li>
-      <li>Node.js</li><li>Express</li><li>Flask</li><li>FastAPI</li><li>Selenium</li>
-      <li>React</li><li>Vite</li><li>Tailwind CSS</li><li>React Native</li><li>Expo</li><li>Electron</li>
-      <li>Roku TV</li><li>BrightScript</li><li>Android</li><li>Windows</li><li>Arduino</li>
-      <li>SQLite</li><li>MariaDB</li><li>Gemini API</li><li>Docker</li><li>GitHub Actions</li>
-    </ul>
   </section>
 
-  <section id="produccion">
-    <h2>Webs en producción</h2>
+  <section id="produccion" class="band-light">
+    <div class="container">
+      <h2 class="section-heading">Webs en producción</h2>
 
-    <article class="card featured">
-      <div class="card-head">
-        <div class="title"><img class="logo" src="img/caudalrio.png" alt="Logo de Caudal Río" width="48" height="48"><h3>Caudal Río</h3></div>
-        <span class="tag">Creador y desarrollador principal · 2026–actualidad</span>
-      </div>
-      <p>Plataforma pública de monitoreo de caudales en tiempo real para todo Chile (~1.800 estaciones de la DGA), pensada para la toma de decisiones ante crecidas.</p>
-      <ul class="points">
-        <li>Backend tolerante a caídas del portal estatal: scraping paralelo, caché adaptativa según el nivel de alerta y tres fuentes de respaldo (API REST, scraping y boletines PDF).</li>
-        <li>Historial propio de mediciones en SQLite, alertas Web Push con más de 160 dispositivos suscritos y una API REST para terceros, usada en producción por una app de pesca en La Araucanía.</li>
-        <li>Infraestructura completa (Railway, dominio, correo corporativo, soporte a usuarios) y más de 550 tests automatizados.</li>
-      </ul>
-      <p class="meta">Python · SQLite · Web Push · API REST · Railway</p>
-      <a class="link" href="https://caudalrio.cl/" target="_blank" rel="noopener">Visitar caudalrio.cl →</a>
-    </article>
-
-    <div class="grid">
-      <article class="card">
+      <article class="card featured card-sky" data-project="caudalrio">
         <div class="card-head">
-          <div class="title"><img class="logo" src="img/sasflix.png" alt="Logo de SASFlix" width="48" height="48"><h3>SASFlix</h3></div>
-          <span class="tag">Windows + Android</span>
+          <div class="title"><img class="logo" src="img/caudalrio.png" alt="Logo de Caudal Río" width="48" height="48"><h3>Caudal Río</h3></div>
+          <span class="tag tag-sky">Creador y desarrollador principal · 2026–actualidad</span>
         </div>
-        <p>Anime, series, películas y mangas en una sola app para Windows, gratis y sin anuncios. Versión 2.3.0 con instalador que trae todo.</p>
-        <ul class="points">
-          <li>Continúa justo donde quedaste, en el minuto exacto, y el siguiente capítulo se prepara mientras ves el actual.</li>
-          <li>Subtítulos en español sincronizados con la voz, aunque el video venga solo en inglés.</li>
-          <li>Mangas y cómics en lectura continua, por página o a doble página; descargas offline y deportes en vivo.</li>
-          <li>Alejandría: app Android (v1.0.6) que busca dónde leer manga y recomienda la mejor fuente.</li>
+        <p class="card-lead">Plataforma pública de monitoreo de caudales en tiempo real para todo Chile (~1.800 estaciones de la DGA), pensada para la toma de decisiones ante crecidas.</p>
+        <ul class="feature-list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>
+            <span>Backend tolerante a caídas del portal estatal: scraping paralelo, caché adaptativa según el nivel de alerta y tres fuentes de respaldo (API REST, scraping y boletines PDF).</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+            <span>Historial propio de mediciones en SQLite, alertas Web Push con más de 160 dispositivos suscritos y una API REST para terceros, usada en producción por una app de pesca en La Araucanía.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>Infraestructura completa (Railway, dominio, correo corporativo, soporte a usuarios) y más de 550 tests automatizados.</span>
+          </li>
         </ul>
-        <div class="links">
-          <a class="link" href="https://sasflix.thesas.cl/#inicio" target="_blank" rel="noopener">Sitio →</a>
-          <a class="link" href="https://github.com/CdeCevin/SASFlix" target="_blank" rel="noopener">Repositorio →</a>
+        <div class="card-foot">
+          <p class="meta">Python · SQLite · Web Push · API REST · Railway</p>
+          <a class="inline-link" href="https://caudalrio.cl/" target="_blank" rel="noopener">Visitar caudalrio.cl →</a>
         </div>
       </article>
 
-      <article class="card">
-        <div class="card-head">
-          <div class="title"><img class="logo" src="img/thesas.ico" alt="Logo de Thesas" width="48" height="48"><h3>Thesas</h3></div>
-          <span class="tag">Herramientas web</span>
-        </div>
-        <p>Suite gratuita de utilidades en el navegador. Backend FastAPI en Hugging Face Spaces y frontend React + Vite en Vercel.</p>
-        <ul class="chips">
-          <li><a href="https://www.thesas.cl/#remover" target="_blank" rel="noopener">Quitar fondo</a></li>
-          <li><a href="https://www.thesas.cl/#pdf" target="_blank" rel="noopener">PDF</a></li>
-          <li><a href="https://www.thesas.cl/#meme" target="_blank" rel="noopener">Memes</a></li>
-          <li><a href="https://www.thesas.cl/#downloader" target="_blank" rel="noopener">Descargador</a></li>
-          <li><a href="https://www.thesas.cl/#video" target="_blank" rel="noopener">Video</a></li>
-        </ul>
-        <div class="links">
-          <a class="link" href="https://www.thesas.cl/" target="_blank" rel="noopener">Visitar thesas.cl →</a>
-          <a class="link" href="https://github.com/CdeCevin/SASGenerator" target="_blank" rel="noopener">Código →</a>
-        </div>
-      </article>
+      <div class="grid two-col pair">
+        <article class="card card-plaster" data-project="sasflix">
+          <div class="card-head">
+            <div class="title"><img class="logo" src="img/sasflix.png" alt="Logo de SASFlix" width="48" height="48"><h3>SASFlix</h3></div>
+            <span class="tag">Windows + Android</span>
+          </div>
+          <p>Anime, series, películas y mangas en una sola app para Windows, gratis y sin anuncios. Versión 2.3.0 con instalador que trae todo.</p>
+          <ul class="feature-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <span>Continúa justo donde quedaste, en el minuto exacto, y el siguiente capítulo se prepara mientras ves el actual.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M13 15h4"/></svg>
+              <span>Subtítulos en español sincronizados con la voz, aunque el video venga solo en inglés.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <span>Mangas y cómics en lectura continua, por página o a doble página; descargas offline y deportes en vivo.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg>
+              <span>Alejandría: app Android (v1.0.6) que busca dónde leer manga y recomienda la mejor fuente.</span>
+            </li>
+          </ul>
+          <div class="links">
+            <a class="inline-link" href="https://sasflix.thesas.cl/#inicio" target="_blank" rel="noopener">Sitio →</a>
+            <a class="inline-link" href="https://github.com/CdeCevin/SASFlix" target="_blank" rel="noopener">Repositorio →</a>
+          </div>
+        </article>
+
+        <article class="card card-plaster" data-project="thesas">
+          <div class="card-head">
+            <div class="title"><img class="logo" src="img/thesas.ico" alt="Logo de Thesas" width="48" height="48"><h3>Thesas</h3></div>
+            <span class="tag">Herramientas web</span>
+          </div>
+          <p>Suite gratuita de utilidades en el navegador. Backend FastAPI en Hugging Face Spaces y frontend React + Vite en Vercel.</p>
+          <ul class="chips">
+            <li><a href="https://www.thesas.cl/#remover" target="_blank" rel="noopener">Quitar fondo</a></li>
+            <li><a href="https://www.thesas.cl/#pdf" target="_blank" rel="noopener">PDF</a></li>
+            <li><a href="https://www.thesas.cl/#meme" target="_blank" rel="noopener">Memes</a></li>
+            <li><a href="https://www.thesas.cl/#downloader" target="_blank" rel="noopener">Descargador</a></li>
+            <li><a href="https://www.thesas.cl/#video" target="_blank" rel="noopener">Video</a></li>
+          </ul>
+          <div class="links">
+            <a class="inline-link" href="https://www.thesas.cl/" target="_blank" rel="noopener">Visitar thesas.cl →</a>
+            <a class="inline-link" href="https://github.com/CdeCevin/SASGenerator" target="_blank" rel="noopener">Código →</a>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
-  <section id="destacados">
-    <h2>Proyectos destacados</h2>
+  <!-- Full-bleed Charcoal Workshop Band -->
+  <section id="destacados" class="band-workshop">
+    <div class="container">
+      <h2 class="section-heading section-heading-inverse">Proyectos destacados</h2>
 
-    <article class="card featured">
-      <div class="card-head">
-        <h3>Plataforma de Simulación Contable Inteligente <small>UAPSCI</small></h3>
-        <span class="tag">Desarrollador backend · 2025–2026</span>
+      <div class="grid two-col workshop-grid pair">
+        <article class="card workshop-card voice-violet" data-project="uapsci">
+          <div class="card-head">
+            <h3><span class="voice-word">UAPSCI</span> · Simulación Contable Inteligente</h3>
+            <span class="tag">Backend · 2025–2026</span>
+          </div>
+          <p>Plataforma educativa de contabilidad con un motor determinista que califica con reglas verificables, eliminando las alucinaciones y la evaluación de caja negra de la IA, que queda limitada a redactar.</p>
+          <ul class="feature-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+              <span>Backend y API REST en Node.js/Express con autenticación JWT, roles y MariaDB; integración de Google Gemini con control de concurrencia y respaldo automático entre claves y modelos.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>Evolución v2.0: sistema multiusuario con gestión de cursos y reportes para docentes, en producción, con pruebas end-to-end y de carga.</span>
+            </li>
+          </ul>
+          <div class="card-foot">
+            <p class="meta">Node.js · Express · MariaDB · JWT · Gemini · Repositorio privado</p>
+          </div>
+        </article>
+
+        <article class="card workshop-card voice-blue" data-project="vetsync">
+          <div class="card-head">
+            <h3><span class="voice-word">vetSync</span> · Gestión veterinaria con IA</h3>
+            <span class="tag">Full-stack · IA</span>
+          </div>
+          <p>Software para veterinarias: citas, fichas de pacientes y dueños, historial médico e inventario, con paneles separados para administración, recepción y veterinarios.</p>
+          <ul class="feature-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+              <span>IA integrada con Gemini para predecir el inventario y analizar a cada mascota a partir de su historial médico.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>API en Express con JWT y roles, probada con Jest, Playwright (end-to-end) y k6 (carga multiusuario).</span>
+            </li>
+          </ul>
+          <div class="card-foot">
+            <p class="meta">Next.js · Express · MySQL · JWT · Gemini</p>
+            <a class="btn-outline-blue" href="https://github.com/CdeCevin/vetSync" target="_blank" rel="noopener">Ver código</a>
+          </div>
+        </article>
+
       </div>
-      <p>Plataforma educativa de contabilidad con un motor determinista que califica con reglas verificables, eliminando las alucinaciones y la evaluación de caja negra de la IA, que queda limitada a redactar.</p>
-      <ul class="points">
-        <li>Backend y API REST en Node.js/Express con autenticación JWT, roles y MariaDB; integración de Google Gemini con control de concurrencia y respaldo automático entre claves y modelos.</li>
-        <li>Evolución v2.0: sistema multiusuario con gestión de cursos y reportes para docentes, en producción, con pruebas end-to-end y de carga.</li>
-      </ul>
-      <p class="meta">Node.js · Express · MariaDB · JWT · Gemini · Repositorio privado</p>
-    </article>
 
-    <article class="card featured">
-      <div class="card-head">
-        <h3>SASFlix TV <small>Canal de Roku</small></h3>
-        <span class="tag">Televisión · Roku</span>
+      <div class="grid two-col workshop-grid pair">
+        <article class="card workshop-card voice-violet" data-project="linkedin-notifier">
+          <div class="card-head">
+            <h3><span class="voice-word">LinkedinNotifier</span> · Job Hunter Chile</h3>
+            <span class="tag">Automatización · IA</span>
+          </div>
+          <p>Buscador de ofertas de desarrollo en LinkedIn, Get on Board, Computrabajo y Chiletrabajos. Aplica filtros estáticos y usa Gemini solo para <em>extraer</em> datos de cada oferta; una función determinista decide si es match y envía un correo.</p>
+          <ul class="feature-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+              <span>Filtra primero y evalúa después, con límite por ejecución, para no gastar cuota de IA.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>Sin duplicados: la misma oferta en varias plataformas se evalúa una sola vez.</span>
+            </li>
+          </ul>
+          <div class="card-foot">
+            <p class="meta">Python · Gemini API · Scraping · Email</p>
+            <a class="btn-outline-violet" href="https://github.com/CdeCevin/LinkedinNotifier" target="_blank" rel="noopener">Ver código</a>
+          </div>
+        </article>
+
+        <article class="card workshop-card voice-blue" data-project="macropad">
+          <div class="card-head">
+            <h3><span class="voice-word">MacroPad</span> · Teclado de macros 4×4</h3>
+            <span class="tag">Hardware · Escritorio</span>
+          </div>
+          <p>Un teclado matricial con Arduino que abre apps, webs y atajos con una tecla, más un configurador propio para asignar cada botón sin tocar código.</p>
+          <ul class="feature-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>
+              <span>Firmware en Arduino que lee la matriz y envía cada tecla por serial; un daemon en Python ejecuta la acción: abrir apps o webs, atajos de Discord y alternar Steam o WhatsApp.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+              <span>Configurador en Electron: arrastras un .exe o una URL sobre un botón, extrae el ícono nativo y guarda en config.json al instante.</span>
+            </li>
+          </ul>
+          <div class="card-foot">
+            <p class="meta">Arduino · Python · Electron</p>
+            <a class="btn-outline-blue" href="https://github.com/CdeCevin/MacroPad" target="_blank" rel="noopener">Ver código</a>
+          </div>
+        </article>
+
       </div>
-      <p>Llevé SASFlix a la tele: un canal propio para Roku, escrito en BrightScript y SceneGraph, que muestra el catálogo y reproduce desde el televisor. Además armé un canal de TV abierta basado en listas .m3u.</p>
-      <ul class="points">
-        <li>Canal con tareas asíncronas para catálogo, descubrimiento de servidores en la red y subtítulos, más empaquetado automatizado.</li>
-        <li>Servidor en Python que gestiona el catálogo en Google Drive y la reproducción, desplegado como servicio en un notebook Linux.</li>
-      </ul>
-      <p class="meta">BrightScript · SceneGraph · Python · Google Drive · m3u · Repositorio privado</p>
-    </article>
-
-    <article class="card featured">
-      <div class="card-head">
-        <h3>LinkedinNotifier <small>Job Hunter Chile</small></h3>
-        <span class="tag">Automatización · IA</span>
-      </div>
-      <p>Buscador de ofertas de desarrollo en LinkedIn, Get on Board, Computrabajo y Chiletrabajos. Aplica filtros estáticos y usa Gemini solo para <em>extraer</em> datos de cada oferta; una función determinista decide si es match y envía un correo.</p>
-      <ul class="points">
-        <li>Filtra primero y evalúa después, con límite por ejecución, para no gastar cuota de IA.</li>
-        <li>Sin duplicados: la misma oferta en varias plataformas se evalúa una sola vez.</li>
-      </ul>
-      <p class="meta">Python · Gemini API · Scraping · Email</p>
-      <a class="link" href="https://github.com/CdeCevin/LinkedinNotifier" target="_blank" rel="noopener">Ver código →</a>
-    </article>
-
-    <article class="card featured">
-      <div class="card-head">
-        <h3>ucmNotifier</h3>
-        <span class="tag">Automatización · Dashboard</span>
-      </div>
-      <p>Inicia sesión en el portal SAP de la Universidad Católica del Maule, detecta notas nuevas o modificadas y avisa por correo. Incluye un dashboard con modo oscuro y gráficos de rendimiento.</p>
-      <ul class="points">
-        <li>Scraping con Selenium ejecutado cada hora con GitHub Actions.</li>
-        <li>Dashboard HTML/JS con Chart.js para buscar, filtrar y analizar ramos.</li>
-      </ul>
-      <p class="meta">Python · Selenium · Chart.js · GitHub Actions</p>
-      <a class="link" href="https://github.com/CdeCevin/ucmNotifier" target="_blank" rel="noopener">Ver código →</a>
-    </article>
-  </section>
-
-  <section id="proyectos">
-    <h2>Otros proyectos</h2>
-    <div class="grid three">
-      <article class="card small">
-        <h3>MiuApp</h3>
-        <p>App móvil para gestionar ramos universitarios, seguir notas y controlar aprobaciones.</p>
-        <p class="meta">TypeScript · React Native · Expo</p>
-        <a class="link" href="https://github.com/CdeCevin/MiuApp" target="_blank" rel="noopener">Código →</a>
-      </article>
-      <article class="card small">
-        <h3>vetSync</h3>
-        <p>Software para veterinarias: citas, inventario e IA integrada para predecir inventario y analizar mascotas a partir de su historial médico.</p>
-        <p class="meta">TypeScript · IA</p>
-        <a class="link" href="https://github.com/CdeCevin/vetSync" target="_blank" rel="noopener">Código →</a>
-      </article>
-      <article class="card small">
-        <h3>InfraDeck</h3>
-        <p>Controla Windows con un control remoto infrarrojo y Arduino, con interfaz en Electron para asignar botones.</p>
-        <p class="meta">Python · Arduino · Electron</p>
-        <a class="link" href="https://github.com/CdeCevin/InfraDeck" target="_blank" rel="noopener">Código →</a>
-      </article>
-      <article class="card small">
-        <h3>MacroPad</h3>
-        <p>Teclado de macros 4x4 con Arduino, daemon en Python y configurador visual en Electron.</p>
-        <p class="meta">Arduino · Python · Electron</p>
-        <a class="link" href="https://github.com/CdeCevin/MacroPad" target="_blank" rel="noopener">Código →</a>
-      </article>
-      <article class="card small">
-        <h3>OHsys</h3>
-        <p>Sistema POS y gestión de inventario para la pyme Outlet a tu Hogar.</p>
-        <p class="meta">JavaScript · React</p>
-        <a class="link" href="https://github.com/CdeCevin/OHsys" target="_blank" rel="noopener">Código →</a>
-      </article>
-      <article class="card small">
-        <h3>CofClothes</h3>
-        <p>Beta de una app que recomienda outfits según los gustos del usuario, con IA.</p>
-        <p class="meta">TypeScript · Expo · IA</p>
-        <a class="link" href="https://github.com/CdeCevin/CofClothesBeta" target="_blank" rel="noopener">Código →</a>
-      </article>
-      <article class="card small">
-        <h3>Sistemas Distribuidos</h3>
-        <p>Trabajo en C con uso eficiente de CPU mediante OpenMP.</p>
-        <p class="meta">C · OpenMP</p>
-        <a class="link" href="https://github.com/CdeCevin/SistemasDitribuidos_U2" target="_blank" rel="noopener">Código →</a>
-      </article>
-      <article class="card small">
-        <h3>U-projects</h3>
-        <p>Mini proyectos universitarios en múltiples lenguajes, incluido Assembly.</p>
-        <p class="meta">Varios lenguajes</p>
-        <a class="link" href="https://github.com/CdeCevin/U-projects" target="_blank" rel="noopener">Código →</a>
-      </article>
     </div>
   </section>
 
-  <section id="perfil">
-    <h2>Formación y habilidades</h2>
-    <div class="grid">
-      <article class="card">
-        <h3>Ingeniero Civil Informático</h3>
-        <p class="meta">Universidad Católica del Maule · 2021–2026</p>
-        <p>Título con Distinción Máxima.</p>
-      </article>
-      <article class="card">
-        <h3>Áreas de experiencia</h3>
-        <p>Arquitectura de sistemas resilientes, integración de inteligencia artificial, testing automatizado (E2E y carga) y metodologías ágiles.</p>
-      </article>
-      <article class="card">
-        <h3>Desarrollo full-stack</h3>
-        <p class="meta">Python · JavaScript · TypeScript · Node.js · Express · React · React Native · Electron · Tailwind CSS · Flask · C · C++ · Java</p>
-      </article>
-      <article class="card">
-        <h3>Bases de datos y entornos</h3>
-        <p class="meta">SQL Server · MySQL · SQLite · MongoDB · Neo4j · SurrealDB · Git · GitHub · Railway · Vercel · Supabase · Cloudflare · Google Cloud</p>
-      </article>
+  <!-- Pastel Mood-Board Grid -->
+  <section id="proyectos" class="band-light">
+    <div class="container">
+      <h2 class="section-heading">Otros proyectos</h2>
+      <div class="grid three-col mood-grid">
+        <article class="card mood-card mood-sky" data-project="sasflix-tv">
+          <h3>SASFlix TV</h3>
+          <p>Canal propio para Roku en BrightScript y SceneGraph, con servidor en Python, y un canal de TV abierta basado en listas .m3u.</p>
+          <p class="meta">BrightScript · SceneGraph · Python</p>
+          <span class="meta">Repositorio privado</span>
+        </article>
+        <article class="card mood-card mood-peach" data-project="ucm-notifier">
+          <h3>ucmNotifier</h3>
+          <p>Avisa por correo cuando se publican notas en el portal SAP de la UCM, con scraping cada hora y un dashboard de rendimiento.</p>
+          <p class="meta">Python · Selenium · Chart.js</p>
+          <a class="inline-link" href="https://github.com/CdeCevin/ucmNotifier" target="_blank" rel="noopener">Código →</a>
+        </article>
+        <article class="card mood-card mood-lavender" data-project="miuapp">
+          <h3>MiuApp</h3>
+          <p>App móvil para gestionar ramos universitarios, seguir notas y controlar aprobaciones.</p>
+          <p class="meta">TypeScript · React Native · Expo</p>
+          <a class="inline-link" href="https://github.com/CdeCevin/MiuApp" target="_blank" rel="noopener">Código →</a>
+        </article>
+        <article class="card mood-card mood-mint" data-project="infradeck">
+          <h3>InfraDeck</h3>
+          <p>Controla Windows con un control remoto infrarrojo y Arduino, con interfaz en Electron para asignar botones.</p>
+          <p class="meta">Python · Arduino · Electron</p>
+          <a class="inline-link" href="https://github.com/CdeCevin/InfraDeck" target="_blank" rel="noopener">Código →</a>
+        </article>
+        <article class="card mood-card mood-sky" data-project="ohsys">
+          <h3>OHsys</h3>
+          <p>Sistema POS y gestión de inventario para la pyme Outlet a tu Hogar.</p>
+          <p class="meta">JavaScript · React</p>
+          <a class="inline-link" href="https://github.com/CdeCevin/OHsys" target="_blank" rel="noopener">Código →</a>
+        </article>
+        <article class="card mood-card mood-lavender" data-project="cofclothes">
+          <h3>CofClothes</h3>
+          <p>Beta de una app que recomienda outfits según los gustos del usuario, con IA.</p>
+          <p class="meta">TypeScript · Expo · IA</p>
+          <a class="inline-link" href="https://github.com/CdeCevin/CofClothesBeta" target="_blank" rel="noopener">Código →</a>
+        </article>
+        <article class="card mood-card mood-mint" data-project="sistemas-distribuidos">
+          <h3>Sistemas Distribuidos</h3>
+          <p>Trabajo en C con uso eficiente de CPU mediante OpenMP.</p>
+          <p class="meta">C · OpenMP</p>
+          <a class="inline-link" href="https://github.com/CdeCevin/SistemasDitribuidos_U2" target="_blank" rel="noopener">Código →</a>
+        </article>
+        <article class="card mood-card mood-peach" data-project="u-projects">
+          <h3>U-projects</h3>
+          <p>Mini proyectos universitarios en múltiples lenguajes, incluido Assembly.</p>
+          <p class="meta">Varios lenguajes</p>
+          <a class="inline-link" href="https://github.com/CdeCevin/U-projects" target="_blank" rel="noopener">Código →</a>
+        </article>
+      </div>
     </div>
   </section>
 
-  <section id="contacto" class="contact">
-    <h2>Hablemos</h2>
-    <p>Estoy abierto a oportunidades de desarrollo, remotas o en la zona centro-sur de Chile.</p>
-    <div class="cta">
-      <a class="btn primary" href="mailto:Kevin.olivaresf2@gmail.com">Kevin.olivaresf2@gmail.com</a>
-      <a class="btn" href="https://www.linkedin.com/in/kevinolivaresfuentes/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://github.com/CdeCevin" target="_blank" rel="noopener">GitHub</a>
+  <section id="contacto" class="band-light contact">
+    <div class="container">
+      <h2 class="section-heading">Hablemos</h2>
+      <p class="contact-lead">Estoy abierto a oportunidades de desarrollo, remotas o en la zona centro-sur de Chile.</p>
+      <div class="cta cta-center">
+        <a class="btn btn-primary" href="mailto:Kevin.olivaresf2@gmail.com">Kevin.olivaresf2@gmail.com</a>
+        <a class="btn btn-secondary" href="https://www.linkedin.com/in/kevinolivaresfuentes/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-secondary" href="https://github.com/CdeCevin" target="_blank" rel="noopener">GitHub</a>
+      </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <p>© <span id="year"></span> Kevin Olivares Fuentes · Hecho a mano con HTML, CSS y un poco de JS.</p>
+  <div class="container footer-inner">
+    <p>© <span id="year"></span> Kevin Olivares Fuentes</p>
+  </div>
 </footer>
-<script>
-document.getElementById('year').textContent = new Date().getFullYear();
-(function () {
-  var root = document.documentElement, btn = document.getElementById('theme');
-  try { if (localStorage.getItem('theme') === 'dark') root.setAttribute('data-theme', 'dark'); } catch (e) {}
-  btn.addEventListener('click', function () {
-    var dark = root.getAttribute('data-theme') === 'dark';
-    if (dark) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', 'dark');
-    try { localStorage.setItem('theme', dark ? 'light' : 'dark'); } catch (e) {}
-  });
-})();
-</script>
+
+<script src="projects.js?v=20261202v"></script>
+<script src="app.js?v=20261202v"></script>
 </body>
 </html>

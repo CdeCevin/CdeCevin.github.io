@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MacroPad · demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --graphite: #151515; --steel: #505050; --mist: #a4a4a4; --fog: #eeeeee; --plaster: #f7f7f7;
+    --violet: #8e44ec; --green: #3bbb96; --peach-wash: #fcdac4; --peach-cream: #fef1e9;
+    --teal: #64ffda; --cfg-bg: #121212; --cfg-panel: #1a1a1a; --cfg-pad: #1e1e1e; --cfg-box: #2d2d2d;
+    --spotify: #1db954;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; font: 500 13px/1.35 'Inter', system-ui, sans-serif; color: var(--graphite); }
+
+  .stage {
+    position: relative; width: 860px; height: 484px; flex-shrink: 0;
+    background: #fff; border: 2px solid var(--graphite); border-radius: 16px; overflow: hidden;
+  }
+  .caption {
+    position: absolute; left: 22px; top: 18px; z-index: 5; display: flex; align-items: center; gap: 10px;
+    font: 700 15px/1 'Inter Tight', sans-serif; letter-spacing: -0.02em;
+  }
+  .caption .num {
+    display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--graphite); color: #fff; font: 700 12px/1 'Inter', sans-serif;
+  }
+  .caption small { font: 500 11.5px/1 'JetBrains Mono', monospace; color: var(--steel); letter-spacing: 0; }
+
+  .scene { position: absolute; inset: 0; transition: opacity .6s ease, transform .8s var(--ease); }
+  .scene.off { opacity: 0; pointer-events: none; }
+  #config.off { transform: scale(.92) translateX(-40px); }
+  #run.off { transform: translateX(40px); }
+
+  /* ---------- Escena 1: el configurador (recreación de MacroPadConfig) ---------- */
+  .win {
+    position: absolute; left: 110px; top: 58px; width: 640px; height: 392px;
+    border: 2px solid var(--graphite); border-radius: 12px; overflow: hidden; background: var(--cfg-bg);
+    box-shadow: 8px 8px 0 var(--graphite);
+  }
+  .win-bar {
+    height: 30px; display: flex; align-items: center; gap: 8px; padding: 0 12px;
+    background: #202020; border-bottom: 1px solid #333; color: #bbb; font: 600 11.5px/1 'Inter', sans-serif;
+  }
+  .win-bar .ctl { margin-left: auto; display: flex; gap: 14px; color: #888; font-size: 12px; }
+  .win-body { display: flex; height: calc(100% - 30px); }
+  .cfg-left { flex: 1; display: flex; align-items: center; justify-content: center; border-right: 1px solid #333; }
+  .cfg-pad {
+    width: 330px; height: 330px; padding: 16px; border-radius: 14px; background: var(--cfg-pad);
+    display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); gap: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.6);
+  }
+  .k {
+    position: relative; border-radius: 10px; background: rgba(255,255,255,.05); border: 2px dashed rgba(255,255,255,.2);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    transition: background-color .25s ease, border-color .25s ease, transform .25s ease;
+  }
+  .k svg { width: 30px; height: 30px; }
+  .k .sub { max-width: 92%; font: 600 8px/1.1 'Inter', sans-serif; color: rgba(255,255,255,.55); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: .3px; text-transform: capitalize; }
+  .k .name { font: 700 11px/1 'Inter', sans-serif; color: var(--teal); }
+  .k.over { background: rgba(100,255,218,.3); border-color: var(--teal); transform: scale(1.06); }
+  .k.lit { border-color: var(--teal); background: rgba(100,255,218,.14); }
+  .cfg-right { width: 230px; padding: 20px 18px; background: var(--cfg-panel); color: #e0e0e0; }
+  .cfg-right h2 { margin: 0 0 14px; font: 700 17px/1.2 'Segoe UI', 'Inter', sans-serif; color: var(--teal); }
+  .howto { padding: 12px; border-radius: 8px; background: var(--cfg-box); font: 500 11px/1.5 'Segoe UI', 'Inter', sans-serif; }
+  .howto code { color: var(--teal); }
+  .hint { margin-top: 12px; font: 500 10px/1.4 'Segoe UI', 'Inter', sans-serif; color: #888; }
+  .saved {
+    margin-top: 14px; padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(100,255,218,.4); background: rgba(100,255,218,.08);
+    font: 500 10.5px/1.3 'JetBrains Mono', monospace; color: var(--teal); opacity: 0; transform: translateY(6px); transition: opacity .3s ease, transform .4s var(--ease);
+  }
+  .saved.on { opacity: 1; transform: none; }
+
+  .drag {
+    position: absolute; left: 0; top: 0; z-index: 6; display: flex; align-items: center; gap: 6px;
+    transition: transform 1.3s var(--ease), opacity .3s ease; will-change: transform;
+  }
+  .file {
+    display: flex; align-items: center; gap: 6px; padding: 6px 9px; border-radius: 8px; background: #fff;
+    border: 2px solid var(--graphite); font: 600 11.5px/1 'Inter', sans-serif; box-shadow: 3px 3px 0 var(--graphite);
+    transition: opacity .25s ease, transform .25s ease;
+  }
+  .file i { width: 16px; height: 16px; border-radius: 50%; background: var(--spotify); display: grid; place-items: center; }
+  .drag.dropped .file { opacity: 0; transform: scale(.6); }
+  .cursor { width: 18px; height: 22px; margin-left: -18px; margin-top: -26px; align-self: flex-start; }
+
+  /* ---------- Escena 2: teclado físico → Arduino → control.py → app ---------- */
+  .pad {
+    position: absolute; left: 34px; top: 92px; width: 246px; padding: 14px; border-radius: 14px;
+    background: var(--graphite); border: 2px solid #000; box-shadow: 6px 6px 0 #000;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px;
+  }
+  .pk {
+    height: 46px; border-radius: 8px; background: #fff; border: 2px solid #000; box-shadow: 0 5px 0 #000;
+    display: grid; place-items: center; font: 700 17px/1 'Inter Tight', sans-serif;
+    transition: transform .12s ease, box-shadow .12s ease, background-color .2s ease, color .2s ease;
+  }
+  .pk.down { transform: translateY(4px); box-shadow: 0 1px 0 #000; background: var(--violet); color: #fff; }
+  .pk.ab { background: #c3eefe; }
+  .pk.ab.down { background: var(--violet); }
+  .pad-label { position: absolute; left: 34px; top: 372px; width: 250px; text-align: center; font: 500 11px/1.3 'JetBrains Mono', monospace; color: var(--steel); }
+
+  .finger {
+    position: absolute; left: 0; top: 0; z-index: 4; width: 34px; height: 34px;
+    transition: transform 1s var(--ease), opacity .3s ease; will-change: transform;
+  }
+
+  .arduino {
+    position: absolute; left: 318px; top: 96px; width: 160px; height: 104px; border-radius: 8px;
+    background: #0e7c86; border: 2px solid #000; box-shadow: 5px 5px 0 #000; color: #e9fbfc;
+  }
+  .arduino b { position: absolute; left: 12px; bottom: 10px; font: 700 16px/1 'Inter Tight', sans-serif; letter-spacing: -0.02em; }
+  .arduino small { position: absolute; left: 12px; top: 9px; font: 500 9.5px/1 'JetBrains Mono', monospace; opacity: .85; }
+  .chip { position: absolute; right: 16px; top: 34px; width: 54px; height: 22px; border-radius: 3px; background: #151515; border: 1.5px solid #000; }
+  .pins { position: absolute; left: 10px; right: 10px; top: 28px; height: 6px; background: repeating-linear-gradient(90deg, #151515 0 5px, transparent 5px 8px); }
+  .led { position: absolute; right: 14px; bottom: 12px; width: 10px; height: 10px; border-radius: 50%; background: #3a5a3a; border: 1.5px solid #000; transition: background-color .1s ease, box-shadow .1s ease; }
+  .led.on { background: #ffd54a; box-shadow: 0 0 10px #ffd54a; }
+  .led-l { position: absolute; right: 28px; bottom: 11px; font: 500 8px/1 'JetBrains Mono', monospace; opacity: .8; }
+
+  svg.wires { position: absolute; inset: 0; width: 860px; height: 484px; pointer-events: none; }
+  .packet {
+    position: absolute; left: 0; top: 0; z-index: 3; padding: 2px 7px; border-radius: 9999px; background: var(--violet); color: #fff;
+    border: 2px solid #000; font: 700 11px/1.2 'JetBrains Mono', monospace; opacity: 0;
+    transition: transform .55s linear, opacity .2s ease;
+  }
+
+  .term {
+    position: absolute; left: 318px; top: 236px; width: 214px; height: 176px; border-radius: 10px; overflow: hidden;
+    background: var(--graphite); border: 2px solid #000; box-shadow: 5px 5px 0 #000; color: #d8d8d8;
+  }
+  .term-bar { padding: 7px 10px; background: #252525; font: 500 10px/1 'JetBrains Mono', monospace; color: var(--mist); }
+  .term-body { padding: 9px 10px; font: 500 10.5px/1.6 'JetBrains Mono', monospace; }
+  .term-body div { opacity: 0; transform: translateY(4px); transition: opacity .25s ease, transform .3s ease; white-space: nowrap; }
+  .term-body div.on { opacity: 1; transform: none; }
+  .term-body .dim { color: #8a8a8a; }
+  .term-body .hl { color: var(--teal); }
+  .term-body .ok { color: #7ee2b8; }
+
+  .monitor { position: absolute; left: 566px; top: 76px; width: 268px; }
+  .screen {
+    position: relative; height: 196px; border-radius: 10px; border: 2px solid #000; background: #dfe7ee; overflow: hidden; box-shadow: 5px 5px 0 #000;
+  }
+  .wall { position: absolute; inset: 0; background: linear-gradient(160deg, #c3eefe 0%, #f5e6ff 100%); }
+  .taskbar { position: absolute; left: 0; right: 0; bottom: 0; height: 22px; background: rgba(21,21,21,.86); display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .taskbar i { width: 12px; height: 12px; border-radius: 3px; background: #666; }
+  .taskbar i.app { background: var(--spotify); opacity: 0; transition: opacity .3s ease; }
+  .taskbar i.app.on { opacity: 1; }
+  .stand { width: 60px; height: 22px; margin: 0 auto; background: var(--graphite); border: 2px solid #000; border-top: 0; }
+  .base { width: 120px; height: 8px; margin: 0 auto; border-radius: 4px; background: var(--graphite); border: 2px solid #000; }
+
+  .appwin {
+    position: absolute; left: 22px; top: 16px; right: 22px; bottom: 34px; border-radius: 8px; overflow: hidden;
+    background: #121212; border: 2px solid #000; color: #fff;
+    opacity: 0; transform: scale(.55) translateY(30px); transition: opacity .3s ease, transform .55s cubic-bezier(.34, 1.4, .64, 1);
+  }
+  .appwin.on { opacity: 1; transform: none; }
+  .app-bar { height: 16px; display: flex; align-items: center; justify-content: flex-end; gap: 6px; padding: 0 6px; background: #000; color: #777; font-size: 8px; }
+  .app-body { display: flex; height: calc(100% - 16px); }
+  .app-side { width: 50px; padding: 8px 6px; background: #000; display: grid; align-content: start; gap: 6px; }
+  .app-side i { display: block; height: 5px; border-radius: 3px; background: #3a3a3a; }
+  .app-side i:first-child { background: var(--spotify); width: 70%; }
+  .app-main { flex: 1; padding: 10px; position: relative; }
+  .cover { width: 54px; height: 54px; border-radius: 6px; background: linear-gradient(135deg, #8e44ec, #59b5f8); border: 1.5px solid #000; }
+  .song { position: absolute; left: 72px; right: 10px; top: 12px; white-space: nowrap; overflow: hidden; }
+  .song b { display: block; font: 700 10.5px/1.25 'Inter', sans-serif; overflow: hidden; text-overflow: ellipsis; }
+  .song small { font: 500 9px/1.2 'Inter', sans-serif; color: #aaa; }
+  .eq { position: absolute; left: 72px; top: 46px; display: flex; align-items: flex-end; gap: 3px; height: 18px; }
+  .eq i { width: 4px; height: 4px; border-radius: 2px; background: var(--spotify); }
+  .playing .eq i { animation: eq .9s ease-in-out infinite; }
+  .playing .eq i:nth-child(2) { animation-delay: .15s; } .playing .eq i:nth-child(3) { animation-delay: .3s; }
+  .playing .eq i:nth-child(4) { animation-delay: .45s; } .playing .eq i:nth-child(5) { animation-delay: .6s; }
+  @keyframes eq { 0%, 100% { height: 4px; } 50% { height: 18px; } }
+  .bar { position: absolute; left: 10px; right: 10px; bottom: 12px; height: 4px; border-radius: 2px; background: #333; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--spotify); transition: width 4s linear; }
+  .playing .bar i { width: 62%; }
+  .play { position: absolute; right: 12px; top: 44px; width: 26px; height: 26px; border-radius: 50%; background: var(--spotify); display: grid; place-items: center; }
+  .mon-label { margin-top: 8px; text-align: center; font: 500 11px/1.3 'JetBrains Mono', monospace; color: var(--steel); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scene, .k, .drag, .file, .pk, .finger, .packet, .term-body div, .appwin, .saved, .bar i { transition: none !important; }
+    .playing .eq i { animation: none; height: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="stage" id="stage" role="img" aria-label="Animación: en el configurador se arrastra Spotify.exe a la tecla C; luego se presiona la tecla C del teclado físico, el Arduino la envía por serial, control.py la recibe y se abre Spotify.">
+  <div class="caption" id="caption"><span class="num">1</span><span id="cap-text">Configura una tecla</span><small id="cap-sub">MacroPadConfig · Electron</small></div>
+
+  <!-- Escena 1 -->
+  <div class="scene" id="config">
+    <div class="win">
+      <div class="win-bar">Configurador Macro Pad <span class="ctl"><span>—</span><span>☐</span><span>✕</span></span></div>
+      <div class="win-body">
+        <div class="cfg-left"><div class="cfg-pad" id="cfg-pad"></div></div>
+        <div class="cfg-right">
+          <h2>Configurador Activo</h2>
+          <div class="howto">
+            <strong>Cómo configurar un botón:</strong><br><br>
+            1. Haz clic en cualquier botón para abrir el editor.<br>
+            2. O arrastra un archivo <code>.exe</code> directamente sobre un botón.<br><br>
+            Los cambios se guardan y aplican al instante.
+          </div>
+          <p class="hint">Si no se detecta un icono, se mostrará el nombre como alternativa.</p>
+          <div class="saved" id="saved">✓ config.json → Tecla C: Spotify.exe</div>
+        </div>
+      </div>
+    </div>
+    <div class="drag" id="drag">
+      <svg class="cursor" viewBox="0 0 18 22"><path d="M1 1v17l4.5-4.2 3 6.6 3-1.4-3-6.4H15z" fill="#fff" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <div class="file"><i><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"><path d="M6 9c4-1.5 8-1 12 1M7 13c3-1 6-.6 9 .8M8 16.5c2-.6 4.5-.3 6.5.6"/></svg></i>Spotify.exe</div>
+    </div>
+  </div>
+
+  <!-- Escena 2 -->
+  <div class="scene off" id="run">
+    <svg class="wires" viewBox="0 0 860 484" aria-hidden="true">
+      <path d="M280 160 C 300 160, 298 140, 318 140" stroke="#151515" stroke-width="7" fill="none"/>
+      <path d="M280 160 C 300 160, 298 140, 318 140" stroke="#8e44ec" stroke-width="3" fill="none" stroke-dasharray="2 3"/>
+      <path d="M478 148 C 520 148, 520 130, 566 130" stroke="#151515" stroke-width="5" fill="none"/>
+      <path d="M398 200 L 398 236" stroke="#151515" stroke-width="3" fill="none" stroke-dasharray="3 4"/>
+    </svg>
+    <div class="pad" id="pad"></div>
+    <div class="pad-label">teclado matricial 4×4</div>
+
+    <div class="arduino">
+      <small>USB · 9600 baudios</small>
+      <div class="pins"></div>
+      <div class="chip"></div>
+      <b>Arduino</b>
+      <span class="led-l">TX</span><span class="led" id="led"></span>
+    </div>
+
+    <div class="term">
+      <div class="term-bar">control.py · escuchando COM3</div>
+      <div class="term-body" id="term">
+        <div class="dim on">» esperando tecla…</div>
+        <div><span class="dim">serial</span> ← <span class="hl">"C"</span></div>
+        <div><span class="dim">config</span> Tecla C · app</div>
+        <div><span class="dim">exec</span> Spotify.exe</div>
+        <div class="ok">✓ abierta en primer plano</div>
+      </div>
+    </div>
+
+    <div class="monitor">
+      <div class="screen" id="screen">
+        <div class="wall"></div>
+        <div class="appwin" id="appwin">
+          <div class="app-bar">— ☐ ✕</div>
+          <div class="app-body">
+            <div class="app-side"><i></i><i></i><i></i><i></i></div>
+            <div class="app-main">
+              <div class="cover"></div>
+              <div class="song"><b>Lo-fi para programar</b><small>Reproduciendo</small></div>
+              <div class="eq"><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="play"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 1v8l7-4z" fill="#000"/></svg></div>
+              <div class="bar"><i></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="taskbar"><i></i><i></i><i class="app" id="tb-app"></i><i></i></div>
+      </div>
+      <div class="stand"></div><div class="base"></div>
+      <div class="mon-label">Windows</div>
+    </div>
+
+    <div class="packet" id="packet">C</div>
+    <svg class="finger" id="finger" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="rgba(142,68,236,.18)" stroke="#8e44ec" stroke-width="2.5"/><circle cx="17" cy="17" r="4" fill="#8e44ec"/></svg>
+  </div>
+</div>
+
+<script>
+(function () {
+  var stage = document.getElementById('stage');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (id) { return document.getElementById(id); };
+
+  // Íconos simplificados de las teclas reales de config.json
+  var T = '#64ffda';
+  var ICONS = {
+    mic:   '<svg viewBox="0 0 24 24" fill="none" stroke="' + T + '" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M3 3l18 18"/></svg>',
+    ear:   '<svg viewBox="0 0 24 24" fill="none" stroke="' + T + '" stroke-width="2" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M3 3l18 18"/></svg>',
+    ucm:   '<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3" fill="#0b3d7a"/><text x="12" y="15.5" text-anchor="middle" font-family="Inter" font-weight="700" font-size="8" fill="#fff">UCM</text></svg>',
+    yt:    '<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#ff0033"/><path d="M10 9v6l5-3z" fill="#fff"/></svg>',
+    nflx:  '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="#000"/><path d="M9 6v12M15 6v12M9 6l6 12" stroke="#e50914" stroke-width="2.6"/></svg>',
+    dis:   '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="#0b1c6b"/><text x="12" y="15.5" text-anchor="middle" font-family="Inter" font-weight="700" font-size="8" fill="#fff">D+</text></svg>',
+    x:     '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="#000" stroke="#444"/><path d="M8 7l8 10M16 7l-8 10" stroke="#fff" stroke-width="2"/></svg>',
+    gem:   '<svg viewBox="0 0 24 24"><path d="M12 2c.8 5.4 4.6 9.2 10 10-5.4.8-9.2 4.6-10 10-.8-5.4-4.6-9.2-10-10 5.4-.8 9.2-4.6 10-10z" fill="#8ab4ff"/></svg>',
+    game:  '<svg viewBox="0 0 24 24" fill="none" stroke="#e0e0e0" stroke-width="1.8"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11" r="1" fill="#e0e0e0"/><circle cx="18" cy="14" r="1" fill="#e0e0e0"/></svg>',
+    steam: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fff"/><circle cx="15" cy="9.5" r="3" fill="none" stroke="#171a21" stroke-width="2"/><circle cx="9" cy="15" r="2.2" fill="#171a21"/><path d="M9 15l6-5.5" stroke="#171a21" stroke-width="2"/></svg>',
+    wa:    '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#25d366"/><path d="M8.5 7.5c-.8.8-.9 2.3.4 4.2 1.4 2 3.3 3.4 5 3.6.9.1 1.6-.4 1.9-1.1l-1.7-1-.9.8c-1-.4-2.1-1.4-2.6-2.5l.8-.9-.9-1.8z" fill="#fff"/></svg>',
+    gear:  '<svg viewBox="0 0 24 24" fill="none" stroke="' + T + '" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>',
+    spot:  '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1db954"/><path d="M6.5 9.3c3.8-1.2 7.6-.9 11 .9M7.3 12.6c3-.9 6-.6 8.8.8M8 15.7c2.2-.6 4.4-.4 6.3.6" stroke="#000" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>',
+  };
+  // Orden de la rejilla del configurador: 1 2 3 4 / 5 6 7 8 / 9 0 * # / A B C D
+  var KEYS = [
+    ['1', 'mic', 'mute discord'], ['2', 'ear', 'ensordecer'], ['3', 'ucm', 'lms ucm'], ['4', 'ucm', 'portal ucm'],
+    ['5', 'yt', 'youtube'], ['6', 'nflx', 'netflix'], ['7', 'dis', 'disney+'], ['8', 'x', 'x.com'],
+    ['9', 'gem', 'gemini'], ['0', 'game', 'rematch'], ['*', 'game', 'rocket league'], ['#', 'game', 'moonlighter 2'],
+    ['A', 'steam', 'toggle steam'], ['B', 'wa', 'whatsapp'], ['C', null, ''], ['D', 'gear', 'macropadconfig'],
+  ];
+
+  var cfgPad = $('cfg-pad'), pad = $('pad');
+  var cfgKeys = {}, padKeys = {};
+  KEYS.forEach(function (k) {
+    var el = document.createElement('div');
+    el.className = 'k';
+    cfgPad.appendChild(el);
+    cfgKeys[k[0]] = el;
+    var pk = document.createElement('div');
+    pk.className = 'pk' + (/[A-D]/.test(k[0]) ? ' ab' : '');
+    pk.textContent = k[0];
+    pad.appendChild(pk);
+    padKeys[k[0]] = pk;
+  });
+  function setKey(id, icon, sub) {
+    var el = cfgKeys[id];
+    el.innerHTML = icon ? ICONS[icon] + '<span class="sub">' + sub + '</span>' : '<span class="name">Tecla ' + id + '</span>';
+  }
+
+  var timers = [];
+  function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
+  function move(el, x, y, instant) {
+    if (instant) el.style.transition = 'none';
+    el.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+    if (instant) { el.offsetWidth; el.style.transition = ''; }
+  }
+  function caption(n, text, sub) {
+    stage.querySelector('.caption .num').textContent = n;
+    $('cap-text').textContent = text;
+    $('cap-sub').textContent = sub;
+  }
+  function center(el) {
+    var s = stage.getBoundingClientRect(), r = el.getBoundingClientRect(), k = s.width / 860;
+    return { x: (r.left - s.left + r.width / 2) / k, y: (r.top - s.top + r.height / 2) / k };
+  }
+
+  var drag = $('drag'), finger = $('finger'), packet = $('packet');
+  var termLines = $('term').children;
+
+  function reset() {
+    timers.forEach(clearTimeout); timers = [];
+    KEYS.forEach(function (k) { setKey(k[0], k[1], k[2]); cfgKeys[k[0]].className = 'k'; padKeys[k[0]].classList.remove('down'); });
+    $('config').classList.remove('off'); $('run').classList.add('off');
+    $('saved').classList.remove('on');
+    drag.classList.remove('dropped'); drag.style.opacity = '1';
+    move(drag, 760, 440, true);
+    finger.style.opacity = '0'; move(finger, 150, 420, true);
+    packet.style.opacity = '0';
+    $('led').classList.remove('on');
+    for (var i = 1; i < termLines.length; i++) termLines[i].classList.remove('on');
+    $('appwin').classList.remove('on'); $('screen').classList.remove('playing'); $('tb-app').classList.remove('on');
+    caption(1, 'Configura una tecla', 'MacroPadConfig · Electron');
+  }
+
+  function finalState() {
+    reset();
+    setKey('C', 'spot', 'spotify'); cfgKeys.C.classList.add('lit');
+    $('config').classList.add('off'); $('run').classList.remove('off');
+    drag.style.opacity = '0';
+    caption(2, 'Presiona y se abre', 'Arduino → serial → control.py');
+    padKeys.C.classList.add('down');
+    for (var i = 1; i < termLines.length; i++) termLines[i].classList.add('on');
+    $('appwin').classList.add('on'); $('tb-app').classList.add('on'); $('screen').classList.add('playing');
+  }
+
+  function run() {
+    reset();
+    var target = center(cfgKeys.C);
+
+    // 1 · Arrastrar Spotify.exe sobre la tecla C del configurador
+    at(500, function () { move(drag, target.x + 6, target.y + 14); });
+    at(1700, function () { cfgKeys.C.classList.add('over'); });
+    at(2300, function () {
+      drag.classList.add('dropped');
+      cfgKeys.C.classList.remove('over');
+      setKey('C', 'spot', 'spotify');
+      cfgKeys.C.classList.add('lit');
+    });
+    at(2600, function () { drag.style.opacity = '0'; $('saved').classList.add('on'); });
+
+    // 2 · Cambio a la escena física
+    at(4000, function () {
+      $('config').classList.add('off');
+      $('run').classList.remove('off');
+      caption(2, 'Presiona y se abre', 'Arduino → serial → control.py');
+    });
+    var keyC;
+    at(4700, function () {
+      keyC = center(padKeys.C);
+      finger.style.opacity = '1';
+      move(finger, keyC.x - 17, keyC.y - 17);
+    });
+    at(5700, function () {
+      padKeys.C.classList.add('down');
+      $('led').classList.add('on');
+      packet.style.transition = 'none';
+      move(packet, 286, 148, true);
+      packet.style.opacity = '1';
+      packet.offsetWidth;
+      packet.style.transition = '';
+    });
+    at(5800, function () { move(packet, 330, 130); });
+    at(6200, function () { $('led').classList.remove('on'); });
+    at(6500, function () { padKeys.C.classList.remove('down'); finger.style.opacity = '0'; });
+    at(6400, function () { move(packet, 388, 230); termLines[1].classList.add('on'); });
+    at(6950, function () { packet.style.opacity = '0'; termLines[2].classList.add('on'); });
+    at(7400, function () { termLines[3].classList.add('on'); });
+    at(7700, function () { $('appwin').classList.add('on'); $('tb-app').classList.add('on'); });
+    at(8000, function () { termLines[4].classList.add('on'); });
+    at(8500, function () { $('screen').classList.add('playing'); });
+
+    at(13000, run);
+  }
+
+  function fit() {
+    var k = Math.min(window.innerWidth / 864, window.innerHeight / 488);
+    stage.style.transform = 'scale(' + k + ')';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
+  window.addEventListener('message', function (e) {
+    if (e.data === 'restart') { reduced ? finalState() : run(); }
+  });
+
+  reduced ? finalState() : run();
+})();
+</script>
+</body>
+</html>

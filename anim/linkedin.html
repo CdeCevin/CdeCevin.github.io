@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkedinNotifier · pipeline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --graphite: #151515; --steel: #505050; --mist: #a4a4a4; --fog: #eeeeee; --plaster: #f7f7f7;
+    --violet: #8e44ec; --lav-wash: #e8c7ff; --lav-cream: #f5e6ff;
+    --green: #3bbb96; --mint-cream: #e8f8f3; --mint-wash: #d4f2e9;
+    --peach-wash: #fcdac4; --peach-cream: #fef1e9; --amber: #c9731f;
+    --red: #d64545;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; font: 500 13px/1.35 'Inter', system-ui, sans-serif; color: var(--graphite); }
+
+  /* Escenario fijo de 860×484 que se escala para llenar el iframe */
+  .stage {
+    position: relative; width: 860px; height: 484px; flex-shrink: 0;
+    background: #fff; border: 2px solid var(--graphite); border-radius: 16px; overflow: hidden;
+    transform-origin: center center;
+  }
+
+  .topbar {
+    position: absolute; inset: 0 0 auto 0; height: 44px; display: flex; align-items: center; gap: 10px;
+    padding: 0 18px; border-bottom: 1.5px solid var(--fog); background: var(--plaster);
+    font: 500 12px/1 'JetBrains Mono', monospace; color: var(--steel);
+  }
+  .dots { display: flex; gap: 6px; }
+  .dots i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--graphite); background: #fff; }
+  .dots i:nth-child(1) { background: var(--violet); }
+  .topbar b { color: var(--graphite); font-weight: 500; }
+  .run { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .25; } }
+
+  /* Columnas del pipeline */
+  .col-head {
+    position: absolute; top: 58px; width: 150px; text-align: center;
+    font: 700 13px/1.2 'Inter Tight', sans-serif; letter-spacing: -0.02em; color: var(--mist);
+    transition: color .4s ease;
+  }
+  .col-head small { display: block; margin-top: 3px; font: 500 10.5px/1.2 'JetBrains Mono', monospace; letter-spacing: 0; }
+  .col-head .num {
+    display: inline-grid; place-items: center; width: 18px; height: 18px; margin-right: 5px; border-radius: 50%;
+    border: 1.5px solid currentColor; font-size: 10.5px; vertical-align: 1px;
+  }
+  .col-head.on { color: var(--graphite); }
+  .col-head.on .num { background: var(--violet); border-color: var(--violet); color: #fff; }
+  .col-head.on small { color: var(--violet); }
+  .lane {
+    position: absolute; top: 100px; bottom: 50px; width: 150px; border-radius: 12px;
+    border: 1.5px dashed var(--fog); transition: border-color .4s ease, background-color .4s ease;
+  }
+  .lane.on { border-color: var(--lav-wash); background: rgba(245, 230, 255, .45); }
+
+  /* Ofertas */
+  .offer {
+    position: absolute; left: 0; top: 0; width: 140px; padding: 6px 9px 7px;
+    background: #fff; border: 1.5px solid var(--graphite); border-radius: 8px;
+    transition: transform .85s var(--ease), opacity .5s ease, border-color .35s ease, background-color .35s ease;
+    will-change: transform;
+  }
+  .offer .src { font: 500 9.5px/1 'JetBrains Mono', monospace; color: var(--steel); text-transform: uppercase; letter-spacing: .02em; }
+  .offer .ttl { margin-top: 3px; font: 600 11.5px/1.25 'Inter', sans-serif; }
+  .offer .fields { display: flex; flex-wrap: wrap; gap: 3px; max-height: 0; overflow: hidden; transition: max-height .5s var(--ease), margin .5s var(--ease); }
+  .offer.extracted .fields { max-height: 60px; margin-top: 6px; }
+  .pill {
+    padding: 2px 5px; border-radius: 4px; background: var(--lav-cream); border: 1px solid var(--lav-wash);
+    font: 500 9.5px/1.2 'JetBrains Mono', monospace; color: #5b2a9a;
+    opacity: 0; transform: translateY(4px); transition: opacity .3s ease, transform .3s ease;
+  }
+  .offer.extracted .pill { opacity: 1; transform: none; }
+  .badge {
+    position: absolute; top: -9px; right: -8px; padding: 2px 7px; border-radius: 9999px;
+    font: 700 9.5px/1.4 'Inter', sans-serif; color: #fff; background: var(--graphite); border: 1.5px solid var(--graphite);
+    opacity: 0; transform: scale(.6); transition: opacity .25s ease, transform .35s var(--ease);
+  }
+  .offer.badged .badge { opacity: 1; transform: none; }
+  .offer.rejected { opacity: .38 !important; border-color: var(--mist); }
+  .offer.rejected .ttl { text-decoration: line-through; text-decoration-color: var(--red); }
+  .offer.rejected .badge { background: var(--red); border-color: var(--red); }
+  .offer.dup .badge { background: var(--steel); border-color: var(--steel); }
+  .offer.match { border-color: var(--green); background: var(--mint-cream); }
+  .offer.match .badge { background: var(--green); border-color: var(--green); }
+  .offer.near { border-color: var(--amber); background: var(--peach-cream); }
+  .offer.near .badge { background: var(--amber); border-color: var(--amber); }
+
+  .spark {
+    position: absolute; width: 150px; top: 340px; text-align: center;
+    font: 500 10.5px/1.3 'JetBrains Mono', monospace; color: var(--violet); opacity: 0; transition: opacity .4s ease;
+  }
+  .spark.on { opacity: 1; }
+
+  /* Contadores */
+  .stats {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 40px; display: flex; align-items: center; justify-content: center; gap: 22px;
+    border-top: 1.5px solid var(--fog); font: 500 11px/1 'JetBrains Mono', monospace; color: var(--steel);
+  }
+  .stats b { color: var(--graphite); font-weight: 500; }
+  .stats .ok b { color: var(--green); }
+
+  /* Notificación de correo */
+  .veil { position: absolute; inset: 0; background: rgba(255,255,255,.72); backdrop-filter: blur(2px); opacity: 0; transition: opacity .5s ease; }
+  .mail {
+    position: absolute; left: 50%; top: 50%; width: 460px; margin-left: -230px; margin-top: -150px;
+    background: #fff; border: 2px solid var(--graphite); border-radius: 12px; overflow: hidden;
+    opacity: 0; transform: translateY(40px) scale(.96); transition: opacity .45s ease, transform .7s var(--ease);
+  }
+  .show-mail .veil { opacity: 1; }
+  .show-mail .mail { opacity: 1; transform: none; }
+  .mail-bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: var(--graphite); color: #fff; font: 600 12px/1 'Inter', sans-serif; }
+  .mail-bar span { margin-left: auto; font: 500 11px/1 'JetBrains Mono', monospace; color: var(--mist); }
+  .mail-body { padding: 16px 18px 18px; }
+  .from { display: flex; align-items: center; gap: 10px; }
+  .avatar { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--violet); color: #fff; font: 700 13px/1 'Inter Tight', sans-serif; border: 1.5px solid var(--graphite); }
+  .from b { display: block; font: 700 13px/1.2 'Inter', sans-serif; }
+  .from small { font: 500 11px/1.2 'JetBrains Mono', monospace; color: var(--steel); }
+  .subject { margin: 14px 0 10px; font: 700 17px/1.25 'Inter Tight', sans-serif; letter-spacing: -0.02em; }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .row .pill { opacity: 1; transform: none; font-size: 10.5px; }
+  .row .pill.ok { background: var(--mint-cream); border-color: var(--mint-wash); color: #1d7a5f; }
+  .note { padding: 8px 10px; border-radius: 8px; background: var(--peach-cream); border: 1.5px solid var(--peach-wash); font-size: 11.5px; color: #7a4317; }
+  .cta { display: inline-block; margin-top: 12px; padding: 8px 16px; border-radius: 8px; background: var(--graphite); color: #fff; font: 700 12.5px/1.2 'Inter', sans-serif; }
+  .stamp {
+    position: absolute; right: 22px; bottom: 26px; padding: 6px 12px; border: 2.5px solid var(--violet); border-radius: 8px;
+    color: var(--violet); font: 700 18px/1 'Inter Tight', sans-serif; letter-spacing: -0.02em; background: #fff;
+    opacity: 0; transform: rotate(-8deg) scale(1.8); transition: opacity .25s ease, transform .45s cubic-bezier(.34, 1.56, .64, 1);
+  }
+  .show-stamp .stamp { opacity: 1; transform: rotate(-8deg) scale(1); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .offer, .pill, .badge, .veil, .mail, .stamp, .lane, .col-head { transition: none !important; }
+    .pulse { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div class="stage" id="stage" role="img" aria-label="Animación: ofertas de cuatro portales pasan por filtros, deduplicación, extracción con Gemini y reglas fijas; la oferta compatible llega como correo.">
+  <div class="topbar">
+    <div class="dots"><i></i><i></i><i></i></div>
+    <b>job_hunter.py</b> · ejecución programada
+    <div class="run"><span class="pulse"></span><span id="clock">00:00</span></div>
+  </div>
+
+  <div id="pipeline"></div>
+
+  <div class="stats">
+    <span>ofertas <b id="s-total">0</b></span>
+    <span>filtradas <b id="s-filt">0</b></span>
+    <span>duplicadas <b id="s-dup">0</b></span>
+    <span>evaluadas con IA <b id="s-ia">0</b></span>
+    <span class="ok">match <b id="s-match">0</b></span>
+  </div>
+
+  <div class="veil"></div>
+  <div class="mail" aria-hidden="true">
+    <div class="mail-bar">✉ Bandeja de entrada <span>ahora</span></div>
+    <div class="mail-body">
+      <div class="from">
+        <div class="avatar">JH</div>
+        <div><b>Job Hunter Chile</b><small>bot · revisión automática</small></div>
+      </div>
+      <div class="subject">1 oferta compatible: Desarrollador/a Full-Stack Jr</div>
+      <div class="row">
+        <span class="pill">LinkedIn</span>
+        <span class="pill">Remoto</span>
+        <span class="pill">1 año de experiencia</span>
+        <span class="pill ok">stack compatible ✓</span>
+      </div>
+      <div class="note">También cerca: Desarrollador Python · Talca (pide 3 años).</div>
+      <span class="cta">Ver oferta →</span>
+    </div>
+    <div class="stamp">¡Pega a la vista!</div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var stage = document.getElementById('stage');
+  var pipeline = document.getElementById('pipeline');
+  var clockEl = document.getElementById('clock');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Columnas: centro x de cada etapa
+  var COLS = [
+    { x: 92,  n: 1, name: 'Fuentes',       sub: '4 portales' },
+    { x: 262, n: 2, name: 'Filtros',       sub: 'sin gastar IA' },
+    { x: 430, n: 3, name: 'Sin duplicados', sub: 'revisado.json' },
+    { x: 598, n: 4, name: 'Gemini extrae', sub: 'temperatura 0' },
+    { x: 768, n: 5, name: 'decidir()',     sub: 'reglas fijas' },
+  ];
+  var ROWS = [104, 159, 214, 269, 324, 379];
+
+  // Ofertas ficticias que muestran cada camino del pipeline
+  var OFFERS = [
+    { id: 'a', src: 'LinkedIn',      ttl: 'Dev Full-Stack Jr · Remoto' },
+    { id: 'b', src: 'Get on Board',  ttl: 'Senior Backend Engineer', why: 'seniority' },
+    { id: 'c', src: 'Computrabajo',  ttl: 'Práctica profesional TI', why: 'práctica' },
+    { id: 'd', src: 'Chiletrabajos', ttl: 'Desarrollador Python · Talca' },
+    { id: 'e', src: 'Computrabajo',  ttl: 'Dev Full-Stack Jr · Remoto' },
+    { id: 'f', src: 'Get on Board',  ttl: 'Software Engineer (EN)', why: 'inglés' },
+  ];
+
+  var heads = [], lanes = [], els = {}, timers = [], startTime = 0, clockTimer = 0;
+
+  COLS.forEach(function (c) {
+    var lane = document.createElement('div');
+    lane.className = 'lane';
+    lane.style.left = (c.x - 75) + 'px';
+    pipeline.appendChild(lane);
+    lanes.push(lane);
+    var h = document.createElement('div');
+    h.className = 'col-head';
+    h.style.left = (c.x - 75) + 'px';
+    h.innerHTML = '<span class="num">' + c.n + '</span>' + c.name + '<small>' + c.sub + '</small>';
+    pipeline.appendChild(h);
+    heads.push(h);
+  });
+
+  var spark = document.createElement('div');
+  spark.className = 'spark';
+  spark.style.left = (COLS[3].x - 75) + 'px';
+  spark.textContent = '✦ extrae datos, no decide';
+  pipeline.appendChild(spark);
+
+  OFFERS.forEach(function (o) {
+    var el = document.createElement('div');
+    el.className = 'offer';
+    el.innerHTML = '<div class="src">' + o.src + '</div><div class="ttl">' + o.ttl + '</div><div class="fields"></div><span class="badge"></span>';
+    pipeline.appendChild(el);
+    els[o.id] = el;
+  });
+
+  function place(id, col, row, instant) {
+    var el = els[id];
+    if (instant) el.style.transition = 'none';
+    el.style.transform = 'translate(' + (COLS[col].x - 70) + 'px,' + row + 'px)';
+    if (instant) { el.offsetWidth; el.style.transition = ''; }
+  }
+  function badge(id, cls, text) {
+    var el = els[id];
+    el.querySelector('.badge').textContent = text;
+    if (cls) el.classList.add(cls);
+    el.classList.add('badged');
+  }
+  function fields(id, list) {
+    els[id].querySelector('.fields').innerHTML = list.map(function (t) { return '<span class="pill">' + t + '</span>'; }).join('');
+    els[id].classList.add('extracted');
+  }
+  function stage_(i) {
+    heads.forEach(function (h, k) { h.classList.toggle('on', k === i); });
+    lanes.forEach(function (l, k) { l.classList.toggle('on', k === i); });
+  }
+  function stat(id, v) { document.getElementById(id).textContent = v; }
+  function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
+
+  function reset() {
+    timers.forEach(clearTimeout);
+    timers = [];
+    stage.classList.remove('show-mail', 'show-stamp');
+    spark.classList.remove('on');
+    ['s-total', 's-filt', 's-dup', 's-ia', 's-match'].forEach(function (s) { stat(s, 0); });
+    OFFERS.forEach(function (o, i) {
+      var el = els[o.id];
+      el.className = 'offer';
+      el.style.opacity = '0';
+      el.querySelector('.fields').innerHTML = '';
+      place(o.id, 0, ROWS[i], true);
+    });
+    stage_(-1);
+  }
+
+  function finalState() {
+    reset();
+    stage_(4);
+    ['b', 'c', 'f'].forEach(function (id) { els[id].style.opacity = '0'; });
+    els.e.style.opacity = '0';
+    place('a', 4, 128, true); place('d', 4, 248, true);
+    els.a.style.opacity = '1'; els.d.style.opacity = '1';
+    fields('a', ['1 año', 'remoto', 'stack ✓']); badge('a', 'match', 'match');
+    fields('d', ['3 años', 'presencial']); badge('d', 'near', 'cercano');
+    stat('s-total', 6); stat('s-filt', 3); stat('s-dup', 1); stat('s-ia', 2); stat('s-match', 1);
+    stage.classList.add('show-mail', 'show-stamp');
+  }
+
+  function run() {
+    reset();
+    startTime = Date.now();
+
+    // 1 · Llegan ofertas desde los cuatro portales
+    at(150, function () { stage_(0); });
+    OFFERS.forEach(function (o, i) {
+      at(250 + i * 170, function () { els[o.id].style.opacity = '1'; stat('s-total', i + 1); });
+    });
+
+    // 2 · Filtros estáticos: descartan antes de gastar cuota de IA
+    at(1700, function () {
+      stage_(1);
+      OFFERS.forEach(function (o, i) { at(i * 70, function () { place(o.id, 1, ROWS[i]); }); });
+    });
+    var rejected = OFFERS.filter(function (o) { return o.why; });
+    rejected.forEach(function (o, k) {
+      at(2900 + k * 260, function () { badge(o.id, 'rejected', '✕ ' + o.why); stat('s-filt', k + 1); });
+    });
+
+    // 3 · Sin duplicados: la misma oferta en otro portal se evalúa una sola vez
+    at(4000, function () {
+      stage_(2);
+      place('a', 2, 150); place('d', 2, 290); place('e', 2, 220);
+    });
+    at(4900, function () { place('e', 2, 158); badge('e', 'dup', '= duplicada'); });
+    at(5500, function () { els.e.style.opacity = '0'; stat('s-dup', 1); });
+
+    // 4 · Gemini solo extrae datos de cada oferta
+    at(5900, function () {
+      stage_(3);
+      place('a', 3, 128); place('d', 3, 248);
+      spark.classList.add('on');
+    });
+    at(6700, function () { fields('a', ['1 año', 'remoto', 'stack ✓']); stat('s-ia', 1); });
+    at(7200, function () { fields('d', ['3 años', 'presencial']); stat('s-ia', 2); });
+
+    // 5 · decidir(): el código aplica reglas fijas
+    at(8100, function () {
+      stage_(4);
+      spark.classList.remove('on');
+      place('a', 4, 128); place('d', 4, 248);
+    });
+    at(8900, function () { badge('a', 'match', '✓ match'); stat('s-match', 1); });
+    at(9200, function () { badge('d', 'near', '≈ cercano'); });
+
+    // Correo
+    at(10200, function () { stage.classList.add('show-mail'); });
+    at(11300, function () { stage.classList.add('show-stamp'); });
+    at(15200, run);
+  }
+
+  function tickClock() {
+    var s = Math.max(0, Math.floor((Date.now() - startTime) / 1000));
+    clockEl.textContent = '00:' + (s < 10 ? '0' : '') + s;
+  }
+
+  function fit() {
+    var k = Math.min(window.innerWidth / 864, window.innerHeight / 488);
+    stage.style.transform = 'scale(' + k + ')';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
+  window.addEventListener('message', function (e) {
+    if (e.data === 'restart') { reduced ? finalState() : run(); }
+  });
+
+  if (reduced) {
+    finalState();
+  } else {
+    run();
+    clockTimer = setInterval(tickClock, 250);
+  }
+})();
+</script>
+</body>
+</html>
