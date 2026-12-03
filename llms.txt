@@ -1,0 +1,36 @@
+# Kevin Olivares Fuentes
+
+> Ingeniero Civil Informático (Universidad Católica del Maule, 2021–2026, Distinción Máxima) y desarrollador full-stack en Chile. Construye plataformas web, apps y automatizaciones que están en producción, con foco en sistemas resilientes, integración de IA y testing automatizado.
+
+- Portafolio: https://cdecevin.github.io/
+- LinkedIn: https://www.linkedin.com/in/kevinolivaresfuentes/
+- GitHub: https://github.com/CdeCevin
+- Correo: Kevin.olivaresf2@gmail.com
+- Disponibilidad: remoto o presencial/híbrido en la zona centro-sur de Chile
+
+## Habilidades
+
+- Desarrollo full-stack: Python, JavaScript, TypeScript, Node.js, Express, React, React Native, Electron, Tailwind CSS, Flask, FastAPI, C, C++, Java, Spring Boot
+- Bases de datos y entornos: SQL Server, MySQL, PostgreSQL, SQLite, MariaDB, MongoDB, Neo4j, SurrealDB, Git, GitHub, Railway, Vercel, Supabase, Cloudflare, Google Cloud, Docker, GitHub Actions
+- Certificación: C# / .NET
+- Áreas: arquitectura de sistemas resilientes, integración de inteligencia artificial (Google Gemini), testing automatizado (E2E y carga), metodologías ágiles
+
+## Proyectos en producción
+
+- [Caudal Río](https://caudalrio.cl/): creador y desarrollador principal (2026–actualidad). Monitoreo público en tiempo real de ~1.800 estaciones de la DGA en todo Chile. Backend tolerante a caídas con scraping paralelo, caché adaptativa y tres fuentes de respaldo; historial en SQLite; alertas Web Push con más de 280 dispositivos suscritos; API REST usada por una app de pesca en La Araucanía; más de 600 tests automatizados. Stack: Python, Flask, SQLite, Tailwind CSS, Web Push, Railway.
+- [SASFlix](https://sasflix.thesas.cl/): app para Windows que reúne anime, series, películas y manga con subtítulos en español sincronizados, reanudación exacta y descargas offline; incluye la app Android Alejandría.
+- [Thesas](https://www.thesas.cl/): herramientas web gratuitas (quitar fondo con IA, PDF, memes, descargas, video). Backend FastAPI en Hugging Face Spaces y frontend React + Vite en Vercel.
+
+## Proyectos destacados
+
+- UAPSCI, Plataforma de Simulación Contable Inteligente (desarrollador backend, 2025–2026): motor contable determinista que califica con reglas verificables, dejando a la IA solo para redactar. API REST en Node.js/Express con JWT, roles y MariaDB; Gemini con control de concurrencia y respaldo entre claves y modelos; versión 2.0 multiusuario en producción con pruebas E2E y de carga.
+- [vetSync](https://github.com/CdeCevin/vetSync): software para veterinarias con citas, pacientes, historial médico e inventario; Gemini para predecir inventario y analizar mascotas. Next.js, Express, MySQL, JWT; probado con Jest, Playwright y k6.
+- [LinkedinNotifier](https://github.com/CdeCevin/LinkedinNotifier): buscador de ofertas en LinkedIn, Get on Board, Computrabajo y Chiletrabajos; Gemini extrae datos y una función determinista decide el match; avisa por correo.
+- [MacroPad](https://github.com/CdeCevin/MacroPad): teclado de macros 4×4 con Arduino, daemon en Python y configurador en Electron.
+
+## Otros proyectos
+
+- [vetGo](https://github.com/CdeCevin/A2DAW): gestión de clínica veterinaria con historiales por mascota, citas y roles. Backend en Spring Boot (Java 17, Spring Data JPA, Spring Security con JWT, PostgreSQL) y frontend en React + Vite + Tailwind. Proyecto académico en equipo.
+- SASFlix TV: canal de Roku en BrightScript y SceneGraph con servidor en Python.
+- [ucmNotifier](https://github.com/CdeCevin/ucmNotifier): avisos de notas del portal SAP de la UCM con Selenium y GitHub Actions.
+- [MiuApp](https://github.com/CdeCevin/MiuApp), [InfraDeck](https://github.com/CdeCevin/InfraDeck), [OHsys](https://github.com/CdeCevin/OHsys), [CofClothes](https://github.com/CdeCevin/CofClothesBeta)

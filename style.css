@@ -361,3 +361,4 @@ footer { border-top: 1px solid var(--line); background: var(--bg); }
   body, a, .tag, .btn { transition: none !important; }
   html { scroll-behavior: auto; }
 }
+.profile-cert { margin-top: 12px; font-size: 14px !important; color: var(--muted) !important; }
